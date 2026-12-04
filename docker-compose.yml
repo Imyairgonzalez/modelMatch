@@ -102,6 +102,29 @@ services:
       - NEO4J_PASSWORD=${NEO4J_PASSWORD}
     networks:
       - fes-acatlan
+  streamlit:
+     build:
+       context: .
+       dockerfile: Dockerfile
+     entrypoint: [ "streamlit", "run", "/home/jovyan/app/app.py", "--server.port=8501", "--server.address=0.0.0.0" ]
+     volumes:
+       - ${PATH_JUPYTER}:/home/jovyan
+     ports:
+       - 8501:8501
+     environment:
+       # El entrypoint se salta el arranque de Jupyter, que es quien pone esta ruta de PySpark
+       - PYTHONPATH=/usr/local/spark/python:/usr/local/spark/python/lib/py4j-0.10.9.7-src.zip
+       - POSTGRES_DB=${POSTGRES_DB}
+       - APP_DB_USER=${APP_DB_USER}
+       - APP_DB_PASSWORD=${APP_DB_PASSWORD}
+       - NEO4J_USER=${NEO4J_USER}
+       - NEO4J_PASSWORD=${NEO4J_PASSWORD}
+     depends_on:
+       - postgres
+       - neo4j
+       - ministack
+     networks:
+       - fes-acatlan  
 
 networks:
   fes-acatlan:
