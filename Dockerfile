@@ -16,7 +16,8 @@ RUN pip install --no-cache-dir \
     sqlalchemy \
     psycopg2-binary \
     neo4j \
-    boto3
+    boto3 \
+    streamlit	
 
 # ============================================================
 # Apache Iceberg
